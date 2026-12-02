@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>起跑點：不同的選擇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#243044;--mute:#5d6b80;--line:#d5dce6;--yu:#3f51b5;--an:#0d9488;--free:#2e7d32;--sub:#a35f00;--paid:#4a5a7a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a24;--card:#1e2633;--ink:#e6ebf3;--mute:#9aa7bb;--line:#33405a;--yu:#8c9bff;--an:#4fd1c0;--free:#7fd48a;--sub:#f0b45a;--paid:#a9b8d6;--on:#10151f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a24;--card:#1e2633;--ink:#e6ebf3;--mute:#9aa7bb;--line:#33405a;--yu:#8c9bff;--an:#4fd1c0;--free:#7fd48a;--sub:#f0b45a;--paid:#a9b8d6;--on:#10151f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:.02em;margin:0 0 4px;line-height:1.25}
+h2{font-size:20px;margin:0 0 8px}
+p{margin:0 0 10px}
+small,.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--bg)}
+.btn.on{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--on)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.on:hover:not(:disabled){background:var(--c,var(--ink));filter:brightness(.88)}
+:focus-visible{outline:3px solid var(--sub);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.track{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:14px}
+.lane{display:flex;align-items:center;gap:10px;margin:8px 0}
+.nm{width:48px;font-weight:700}
+.rail{position:relative;flex:1;height:2px;background:var(--line);border-left:4px solid var(--ink);margin-right:8px}
+.rail i{position:absolute;top:-5px;width:2px;height:12px;background:var(--line)}
+.rail b{position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);transition:left .5s}
+.game{display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border-width:1px;font-weight:500}
+.opt b{margin-left:2px}
+.tag{font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-right:6px}
+.tp{color:var(--paid)}.tf{color:var(--free)}.ts{color:var(--sub)}.tk{color:var(--mute)}
+.big{font-size:34px;font-weight:900;line-height:1.2}
+.ab{display:flex;justify-content:space-between;margin-top:8px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+ol{margin:0;padding-left:20px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-weight:700}
+textarea{width:100%;min-height:70px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin:4px 0 12px}
+@media(max-width:760px){.game{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rail b,.bar i{transition:none}}
+</style></head><body><main id="app"></main>
+<script>
+const AB=["學科","實作","表達","視野"],TG={p:"付費",f:"免費",s:"補助",k:"保留"};
+const FB={p:"專業資源讓進度更快，也用掉不少預算。",f:"資源免費，仍需要時間與自律；扎實的學習一樣會累積。",s:"主動申請補助，用較少花費換到機會。",k:"這次先不參加，預算與時間留給之後的機會。"};
+const C={yu:{n:"小宇",b:8000,c:"var(--yu)"},an:{n:"小安",b:2000,c:"var(--an)"}};
+const SK=["k","本次不參加",0,[1,1,1,1],"保留預算，把時間用在休息與整理"];
+const E=[
+["補習","期中考將近，你想補強主科。",[["p","名師小班補習班",3000,[10,0,2,0],"每週三次講解與批改"],["f","免費線上課程＋同學讀書會",0,[6,0,3,0],"自排進度，輪流上台講題"],["s","學校課後輔導班",500,[8,0,2,0],"校方補助，自付教材費"]]],
+["社團","學校社團開始招收專案成員。",[["p","機器人社外聘教練班",1800,[0,10,2,2],"專業教練與完整器材"],["f","程式社自學專案",0,[0,7,2,0],"使用社辦電腦，與學長姐討論"],["s","社團專案補助",300,[0,8,3,1],"補助器材，自付部分材料費"]]],
+["科學營","暑期有科學營與實驗工作坊可以報名。",[["p","大學三日科學營",3500,[4,10,2,3],"大學實驗室與教授講座"],["f","圖書館與社區大學免費講座",0,[3,6,2,2],"自行找資料，完成實驗紀錄"],["s","學校推薦營隊名額",600,[4,9,2,2],"補助名額，自付保險與餐費"]]],
+["國際交流","有機會接觸不同的文化與語言。",[["p","海外短期交流營",5000,[1,0,6,12],"寄宿家庭與當地課程"],["f","線上跨國專題與筆友",0,[1,0,6,6],"免費平台，和海外學生合作"],["s","補助型短期交流計畫",1000,[1,0,6,10],"校方與公部門補助，自付部分"]]],
+["升學準備","接下來要開始規劃升學。",[["p","模擬考衝刺班＋一對一諮詢",3000,[8,0,3,2],"個別化進度與面試練習"],["f","輔導室諮詢＋公開檔案範本自學",0,[5,2,3,2],"預約免費諮詢，對照範本整理"],["s","學習歷程檔案輔導",400,[6,2,4,2],"補助後自付，老師逐份回饋"]]],
+['閱讀寫作','你想練習把想法寫清楚。',[['p','寫作班與一對一批改',1500,[3,0,8,1],'老師逐篇批改與修稿'],['f','圖書館閱讀計畫＋寫作日誌',0,[2,0,5,2],'每週讀一本書並寫心得'],['s','校內寫作工作坊',200,[3,0,6,1],'補助講師費，自付講義']]],['英語口說','想多開口說英語。',[['p','外師家教課',2500,[6,0,4,3],'每週與外籍老師對話'],['f','免費語言App＋線上語言交換',0,[4,0,3,3],'與海外同學互相練習'],['s','學校英語沙龍',400,[5,0,4,3],'補助後自付教材費']]],['數學邏輯','你對數學與邏輯題產生興趣。',[['p','競賽培訓班',3000,[10,2,0,1],'解題技巧與模擬競賽'],['f','線上題庫＋讀書會',0,[6,2,1,0],'每週討論一道難題'],['s','學校競賽培訓隊',400,[8,2,1,1],'老師帶隊，自付報名費']]],['藝術創作','想用作品表達自己。',[['p','專業美術或音樂課',2500,[0,8,3,2],'專業老師一對一指導'],['f','社區藝文中心免費工作坊',0,[0,6,3,2],'使用公共空間與器材'],['s','校內藝術創作補助',300,[0,7,3,2],'補助材料，自付部分費用']]],['職涯探索','你想知道未來可以做什麼。',[['p','企業職場體驗營',2500,[1,5,2,6],'實際進入企業體驗工作'],['f','訪談職場人士＋職涯網站',0,[1,3,3,4],'自行聯絡並整理訪談'],['s','學校職場參訪',300,[1,4,3,5],'學校安排，自付交通費']]],['專題研究','你想深入做一個專題。',[['p','大學教授專題指導',3500,[5,8,3,2],'定期討論與研究方法'],['f','圖書館資料庫＋老師指導',0,[4,6,3,1],'利用公開資料庫研究'],['s','專題研究補助',500,[5,7,3,2],'補助資料與實驗費']]],['檢定證照','有一項技能檢定可以報考。',[['p','證照衝刺班與報名費',3000,[4,8,0,1],'完整課程與模擬考'],['f','學校免費模擬測驗＋自學影片',0,[3,5,0,1],'利用公開教學影片練習'],['s','檢定報名補助',400,[4,7,0,1],'補助報名費，自付教材']]],['志工服務','你想為社區做一點事。',[['p','公益國際志工營',4000,[0,3,4,8],'海外服務與文化交流'],['f','社區志工服務',0,[0,3,4,5],'固定到社區中心服務'],['s','學校志工補助計畫',300,[0,3,4,7],'補助交通，自付保險']]],['簡報演說','你想學會有說服力地表達。',[['p','演說培訓課',2000,[0,1,10,2],'專業講師指導台風'],['f','演講社＋錄影自評',0,[0,1,6,1],'錄下練習並同學回饋'],['s','學校演講培訓補助',200,[0,1,8,2],'補助講師費，自付講義']]],["成果發表","最後，是展示這幾個月成果的時刻。",[["p","專業設計海報＋外部成果展",2000,[0,3,8,4],"印刷、展位與專業回饋"],["f","校內公開發表＋自製簡報",0,[0,3,7,2],"向班級與老師報告並收集回饋"],["s","學校成果展補助展位",200,[0,3,8,3],"補助展位費，自付印刷費"]]]
+];
+let S;const N=E.length;
+const $=n=>"$"+n.toLocaleString();
+const OP=i=>[...E[i][2],SK];
+const gs=g=>g.map((v,x)=>v?AB[x]+"+"+v:"").filter(Boolean).join(" ");
+const cnt=(p,t)=>p.log.filter(l=>l.t==t).length;
+function init(){S={cur:"yu",view:"start",p:{}};for(const k in C)S.p[k]={bud:C[k].b,a:[50,50,50,50],i:0,log:[],lock:0,spent:0,res:null}}
+function R(keep){const v=S.view;document.getElementById("app").innerHTML=v=="start"?start():v=="play"?play():v=="cmp"?cmp():ref();if(!keep)scrollTo(0,0)}
+function go(k){S.cur=k;S.view="play";R()}
+function sw(k){go(k)}
+function nx(){S.p[S.cur].res=null;R()}
+function ch(j){const p=S.p[S.cur],o=OP(p.i)[j];if(o[2]>p.bud)return;
+ const lk=E[p.i][2].filter(x=>x[2]>p.bud).length;p.lock+=lk;
+ p.bud-=o[2];p.spent+=o[2];o[3].forEach((g,x)=>p.a[x]=Math.min(150,p.a[x]+g));
+ p.log.push({e:E[p.i][0],t:o[0],n:o[1],c:o[2]});
+ let m=`你選了「${o[1]}」（花費 ${$(o[2])}）。${FB[o[0]]}<br><small>能力成長：${gs(o[3])}</small>`;
+ if(lk)m+=`<br><small>這個事件有 ${lk} 個選項因預算不足無法選擇。</small>`;
+ p.i++;
+ if(p.i%3==0&&p.i<N){p.bud+=C[S.cur].b;m+=`<br><small>新的月份開始，預算入帳 ${$(C[S.cur].b)}。</small>`}
+ p.res=m;R()}
+function rsb(){return S.cf?`<span>確定要重新開始？</span> <button class="btn on" onclick="init();R(1)">確定</button> <button class="btn" onclick="S.cf=false;R(1)">取消</button>`:`<button class="btn" onclick="S.cf=true;R(1)">重新開始</button>`}
+function start(){return `<h1>起跑點：不同的選擇</h1><p class="sub">SDG 4 優質教育・體驗學習機會如何分配</p>
+<div class="card"><h2>遊戲說明</h2><p>小宇與小安是同班同學，學科、實作、表達與視野的起點完全相同，課後時間也一樣。差別只有每月可用的教育預算：小宇 $8,000，小安 $2,000。</p><p>五個月、十五個事件，每 3 個事件算一個月，月初會補入當月預算。每個事件可以選付費活動、免費資源或學校補助，也可以保留預算。預算不可超支，沒用完的會留到之後。兩位角色都要玩完，最後比較他們遇到的機會。</p></div>
+<button class="btn on" style="--c:var(--yu)" onclick="go('yu')">從小宇開始</button> <button class="btn on" style="--c:var(--an)" onclick="go('an')">從小安開始</button>`}
+function tabs(){const b=k=>`<button class="btn ${S.cur==k?"on":""}" style="--c:${C[k].c}" aria-pressed="${S.cur==k}" onclick="sw('${k}')">${C[k].n}（${$(C[k].b)}／月）${S.p[k].i>=N?"已完成":S.p[k].i+"/"+N}</button>`;
+ const ok=S.p.yu.i>=N&&S.p.an.i>=N;
+ return `<h1>起跑點</h1><div class="tabs">${b("yu")}${b("an")}<button class="btn" ${ok?"":"disabled"} onclick="S.view='cmp';R()">${ok?"查看結果比較":"兩人都完成後可比較"}</button>${rsb()}</div>`}
+function track(){return `<div class="track" aria-label="兩位角色的進度">`+["yu","an"].map(k=>`<div class="lane"><span class="nm" style="color:${C[k].c}">${C[k].n}</span><div class="rail">${E.map((e,x)=>`<i style="left:${(x+1)/N*100}%"></i>`).join("")}<b style="left:${S.p[k].i/N*100}%;background:${C[k].c}"></b></div></div>`).join("")+`<small>兩人從同一條起跑線出發，圓點代表完成的事件數。</small></div>`}
+function evt(p){const e=E[p.i];
+ return `<div class="card"><p class="sub">第 ${p.i+1} 個事件／共 ${N} 個・第 ${(p.i/3|0)+1} 個月</p><h2>${e[0]}</h2><p>${e[1]}</p>`+OP(p.i).map((o,j)=>{const no=o[2]>p.bud;return `<button class="btn opt" ${no?"disabled":""} onclick="ch(${j})"><span class="tag t${o[0]}">${TG[o[0]]}</span><b>${o[1]}</b><br><small>${o[4]}｜費用 ${$(o[2])}｜${gs(o[3])}${no?"｜預算不足":""}</small></button>`}).join("")+"</div>"}
+function done(k){const o=k=="yu"?"an":"yu",od=S.p[o].i>=N;
+ return `<div class="card"><h2>${C[k].n}的五個月結束了</h2><p>十五個事件都完成了。可以在側欄看到這五個月的活動紀錄與能力變化。</p>`+(od?`<button class="btn on" onclick="S.view='cmp';R()">查看結果比較</button>`:`<p>接下來請換 ${C[o].n} 體驗同樣的三個月。</p><button class="btn on" style="--c:${C[o].c}" onclick="sw('${o}')">換 ${C[o].n} 遊玩</button>`)+"</div>"}
+function side(k,p){const c=C[k].c;return `<aside><div class="card" style="--c:${c}"><h2 style="color:${c}">${C[k].n}的狀態</h2><div class="big">${$(p.bud)}</div><small>目前可用預算（已花費 ${$(p.spent)}）</small>${AB.map((n,x)=>`<div class="ab"><span>${n}</span><b>${p.a[x]}</b></div><div class="bar"><i style="width:${p.a[x]/1.5}%"></i></div>`).join("")}</div><div class="card"><h2>活動紀錄</h2>${p.log.length?"<ol>"+p.log.map(l=>`<li>${l.e}：${l.n}（${$(l.c)}）</li>`).join("")+"</ol>":"<small>尚無紀錄</small>"}</div></aside>`}
+function play(){const k=S.cur,p=S.p[k];
+ const m=p.res?`<div class="card"><h2>事件結果</h2><p>${p.res}</p><button class="btn on" onclick="nx()">繼續</button></div>`:p.i>=N?done(k):evt(p);
+ return tabs()+track()+`<div class="game"><div>${m}</div>${side(k,p)}</div>`}
+function cmp(){const y=S.p.yu,a=S.p.an;
+ const r=(n,f)=>`<tr><th>${n}</th><td>${f(y)}</td><td>${f(a)}</td></tr>`;
+ const bar=(v,c)=>`<div class="bar" style="--c:${c}"><i style="width:${v/1.5}%"></i></div>`;
+ return `<h1>結果比較</h1><p class="sub">這裡沒有勝負，只呈現兩人在五個月裡遇到的機會。</p>
+<div class="card tw"><table><tr><th></th><th style="color:${C.yu.c}">小宇</th><th style="color:${C.an.c}">小安</th></tr>
+${r("五個月總預算",p=>$(C[p==y?"yu":"an"].b*5))}${r("總花費",p=>$(p.spent))}${r("剩餘預算",p=>$(p.bud))}
+${r("付費活動",p=>cnt(p,"p")+" 次")}${r("免費資源",p=>cnt(p,"f")+" 次")}${r("學校補助",p=>cnt(p,"s")+" 次")}${r("選擇保留",p=>cnt(p,"k")+" 次")}
+${r("因預算無法選擇的選項",p=>p.lock+" 個")}
+${AB.map((n,x)=>r(n,p=>p.a[x]+bar(p.a[x],p==y?C.yu.c:C.an.c))).join("")}</table></div>
+<div class="card tw"><h2>十五個事件的選擇</h2><table><tr><th>事件</th><th style="color:${C.yu.c}">小宇</th><th style="color:${C.an.c}">小安</th></tr>${E.map((e,i)=>`<tr><th>${e[0]}</th><td>${y.log[i].n}<br><small>${TG[y.log[i].t]}・${$(y.log[i].c)}</small></td><td>${a.log[i].n}<br><small>${TG[a.log[i].t]}・${$(a.log[i].c)}</small></td></tr>`).join("")}</table></div>
+<div class="card"><p>兩人的起點相同，能力數值只記錄這五個月累積的學習經驗，不代表天分，也不能預測未來。免費資源與學校補助同樣帶來扎實的成長；差異主要來自「有多少選項可以選」，以及有沒有人告訴你這些資源存在。</p></div>
+<button class="btn" onclick="go(S.cur)">回到遊戲</button> <button class="btn on" onclick="S.view='ref';R()">前往 SDG 4 反思</button> ${rsb()}`}
+function ref(){return `<h1>SDG 4 反思</h1><p class="sub">確保包容與公平的優質教育，並促進終身學習機會</p>
+<div class="card"><p>聯合國 SDG 4 希望每個人都能取得優質教育，其中包含消除教育中的不平等。學習機會不只是「有沒有錢」，也包括資訊、時間、交通與支持系統。</p><p>在遊戲中，免費資源與補助讓更多選擇成為可能，但它們需要有人知道、申請並持續投入。</p></div>
+<div class="card"><label for="q1"><b>1. 兩人起點相同，哪些差別來自預算，哪些來自個人的決定？</b></label><textarea id="q1"></textarea>
+<label for="q2"><b>2. 免費資源與補助在哪些時刻幫上了忙？它們還缺少什麼？</b></label><textarea id="q2"></textarea>
+<label for="q3"><b>3. 如果你是學校、社區或政府，可以怎麼讓更多人取得這些機會？</b></label><textarea id="q3"></textarea></div>
+<button class="btn" onclick="S.view='cmp';R()">回到比較</button> <button class="btn on" onclick="init();R()">重新開始遊戲</button>`}
+init();R();
+</script></body></html>
